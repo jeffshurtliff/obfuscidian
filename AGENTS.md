@@ -247,3 +247,8 @@ entered the proposed change. Include:
 Update issue status only when its acceptance criteria are met; record partial
 work explicitly. A handoff must not turn a planned feature or a
 skipped platform test into a completed claim.
+
+<!-- entire-agent:begin -->
+Read .entire/agent-guide.md for this repository's workflow, source inspection, and verification guidance.
+@.entire/agent-guide.md
+<!-- entire-agent:end -->
