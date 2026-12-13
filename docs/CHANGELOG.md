@@ -320,6 +320,13 @@ Package versions and encrypted backup-format versions are separate contracts.
   [GHSA-6q48-6c7w-9gw2](https://github.com/certifi/python-certifi/security/advisories/GHSA-6q48-6c7w-9gw2)
   (Dependabot alert #2).
 
+- Refreshed the lockfile to move the docs-only transitive Soup Sieve dependency
+  from `2.10` to `4.1.5`, resolving
+  [GHSA-mmhr-3c5m-f64f](https://github.com/advisories/GHSA-mmhr-3c5m-f64f),
+  [GHSA-7g44-g9rc-x53w](https://github.com/advisories/GHSA-7g44-g9rc-x53w) and
+  [GHSA-6655-6qjp-jx7x](https://github.com/advisories/GHSA-6655-6qjp-jx7x)
+  (Dependabot alerts #3, #4 and #5). Runtime dependencies are unchanged.
+
 ## [1.0.1] - 2026-10-10
 
 Maintenance release with packaging checks, release-workflow hardening and
