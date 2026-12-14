@@ -3,8 +3,8 @@
 :Module:            tests.unit.test_windows_owner_vm
 :Synopsis:          Portable refusal boundaries for the two-account VM test harness
 :Created By:        Jeff Shurtliff
-:Last Modified:     Jeff Shurtliff (via GPT-6.1 Sol)
-:Modified Date:     15 Oct 2026
+:Last Modified:     Jeff Shurtliff (via Claude Opus 5.5)
+:Modified Date:     14 Dec 2026
 """
 
 from __future__ import annotations
@@ -99,7 +99,12 @@ def test_exact_dacl_setter_binds_full_width_handle_and_preserves_descriptor_cont
     assert calls == [(held.raw, 4)]  # DACL only: never owner, group, SACL or privilege access.
 
 
-@pytest.mark.parametrize('acl', [b'', b'bad', b'x' * (const.WINDOWS_SECURITY_BYTES + 1)])
+@pytest.mark.parametrize(
+    'acl',
+    [b'', b'bad', b'x' * (const.WINDOWS_SECURITY_BYTES + 1)],
+    # Payload-derived IDs exceed Windows' PYTEST_CURRENT_TEST environment limit.
+    ids=['empty', 'invalid', 'oversized'],
+)
 def test_dacl_setter_never_supplies_a_null_or_unbounded_acl(acl):
     with pytest.raises(AssertionError):
         vm._set_dacl(SimpleNamespace(), acl, control=0x9004)
