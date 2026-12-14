@@ -3,8 +3,8 @@
 :Module:            tests.unit.test_windows_lifecycle_tooling
 :Synopsis:          Check interpreter probe refusal and Windows shell file execution
 :Created By:        Jeff Shurtliff
-:Last Modified:     Jeff Shurtliff (via GPT-6.1 Sol)
-:Modified Date:     12 Oct 2026
+:Last Modified:     Jeff Shurtliff (via Claude Opus 5.5)
+:Modified Date:     14 Dec 2026
 """
 
 from __future__ import annotations
@@ -78,6 +78,7 @@ def test_probe_refuses_ineligible_injected_host(injected_windows, monkeypatch, c
 
 
 @pytest.mark.skipif(sys.platform != 'win32', reason='Requires the real Windows shell used by Poetry execution.')
+@pytest.mark.requires_unelevated_windows  # The probe itself refuses an elevated token.
 @pytest.mark.parametrize('line_ending', ['\n', '\r\n'])
 def test_complete_probe_file_through_windows_shell(tmp_path: Path, line_ending: str) -> None:
     """A BOM-bearing file with a spaced path emits full metadata through the native shell."""

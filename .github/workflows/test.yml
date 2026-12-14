@@ -56,6 +56,9 @@ jobs:
         python-version: ["3.12", "3.13", "3.14"]
     env:
       POETRY_VIRTUALENVS_IN_PROJECT: "true"
+      # Hosted Windows runners are always elevated. Report unelevated-only proof
+      # as skipped here; it still requires an eligible unelevated runner.
+      OBFUSCIDIAN_CI_SKIP_ELEVATED_WINDOWS_TESTS: "1"
     steps:
       - uses: actions/checkout@v5
         with:

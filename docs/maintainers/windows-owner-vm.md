@@ -624,7 +624,9 @@ This bounded evidence acceptance grants no such support.
 Do not silently relax the existing AMD64 helper assertion or treat
 `platform.machine()` as guest identification. A reviewed diagnostic runner may
 label ARM evidence explicitly; the accepted fix04 scope does not authorize other
-combinations. Existing hosted Windows failures remain failed.
+combinations. Hosted Windows jobs report unelevated-only cases as skipped
+(see [qualification](windows-qualification.md)); those skips remain unexecuted
+evidence, not passes.
 
 ## Remaining qualification sequence
 
