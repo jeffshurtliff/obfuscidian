@@ -406,10 +406,19 @@ elevated runner does not qualify the approved unelevated envelope, actual owner
 transition, two-host exchange or installed Windows write commands. The separate
 fresh isolated artifact step is skipped after the Windows test failure.
 
-Keep all 585 skips per Windows job and all earlier failed totals. Nothing is
-deselected to create a passing nine-job result. Complete Windows qualification
-requires an eligible existing unelevated runner or reviewed real-owner strategy;
-the fallback leaves that evidence pending.
+Keep all 585 skips per Windows job and all earlier failed totals.
+
+**14 December CI change:** the Test workflow sets
+`OBFUSCIDIAN_CI_SKIP_ELEVATED_WINDOWS_TESTS=1`. On an elevated Windows token,
+`tests/conftest.py` then reports the 34 `requires_unelevated_windows` cases
+(31 Git fixture cases, two shell probe cases and the owner case) as explicitly
+skipped instead of failed, so hosted Windows jobs can pass on everything else.
+A skip is not qualification: these cases remain unexecuted, and their
+unelevated assertions are unchanged. Without the variable, or on an unelevated
+token, they run and fail loudly as before. Complete Windows qualification
+still requires an eligible existing unelevated runner or reviewed real-owner
+strategy; the fallback leaves that evidence pending. With the test step
+passing, the fresh artifact step now also runs on hosted Windows.
 
 Record run/job IDs and actual tested SHA, runner OS/build, storage, Python
 implementation/patch/architecture, Git, individual test names/counts, native

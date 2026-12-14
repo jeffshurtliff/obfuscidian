@@ -3,8 +3,8 @@
 :Module:            tests.integration.test_windows_git_restore
 :Synopsis:          Synthetic real Git for Windows private merge lifecycle and retention tests
 :Created By:        Jeff Shurtliff
-:Last Modified:     Jeff Shurtliff (via GPT-6.1 Sol)
-:Modified Date:     13 Oct 2026
+:Last Modified:     Jeff Shurtliff (via Claude Opus 5.5)
+:Modified Date:     14 Dec 2026
 """
 
 from __future__ import annotations
@@ -31,7 +31,10 @@ from tests._windows_support import _failure_details, _io_path, _terminate_worker
 from tests.integration.test_merge_restore import _commit, _git
 from tests.integration.test_windows_native import _set_descriptor
 
-pytestmark = pytest.mark.skipif(os.name != 'nt', reason='Actual Git for Windows/native filesystem proof required.')
+pytestmark = [
+    pytest.mark.skipif(os.name != 'nt', reason='Actual Git for Windows/native filesystem proof required.'),
+    pytest.mark.requires_unelevated_windows,
+]
 
 
 def _object_attribute_masks(root: Path) -> str:

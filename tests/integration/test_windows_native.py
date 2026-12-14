@@ -3,8 +3,8 @@
 :Module:            tests.integration.test_windows_native
 :Synopsis:          Native synthetic Windows primitive safety qualification tests
 :Created By:        Jeff Shurtliff
-:Last Modified:     Jeff Shurtliff (via GPT-6.1 Sol)
-:Modified Date:     15 Oct 2026
+:Last Modified:     Jeff Shurtliff (via Claude Opus 5.5)
+:Modified Date:     14 Dec 2026
 """
 
 from __future__ import annotations
@@ -473,6 +473,7 @@ def test_explicit_terminal_release_and_closed_guard_refusal(parent: Path) -> Non
     assert (parent / 'pending').read_bytes() == b''
 
 
+@pytest.mark.requires_unelevated_windows
 def test_changed_native_owner_refused_without_privilege_activation(parent: Path, record_property, request) -> None:
     """Actually change a synthetic file's owner, then require unchanged production refusal.
 
